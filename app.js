@@ -1,15 +1,160 @@
-const DATA = {"recipes": [{"name": "Haferporridge mit Beeren", "type": "Frühstück", "ingredients": ["60 g Haferflocken", "200 ml Milch oder ungesüßter Pflanzendrink", "100 g Beeren", "1 TL Leinsamen"], "steps": "Haferflocken und Milch 8 Min. / 90 °C / Stufe 2 erwärmen. Beeren und Leinsamen darübergeben."}, {"name": "Griechischer Joghurt mit Apfel", "type": "Frühstück", "ingredients": ["200 g Naturjoghurt", "1 Apfel", "15 g Walnüsse", "Zimt"], "steps": "Apfel würfeln. Joghurt mit Apfel, Walnüssen und Zimt servieren."}, {"name": "Vollkornbrot mit Avocado", "type": "Frühstück", "ingredients": ["2 Scheiben Vollkornbrot", "½ Avocado", "1 Tomate", "Zitronensaft"], "steps": "Avocado mit etwas Zitronensaft zerdrücken. Auf Brot streichen und Tomate daraufgeben."}, {"name": "Mediterrane Linsensuppe", "type": "Mittagessen", "ingredients": ["150 g rote Linsen", "1 Karotte", "1 Stange Sellerie", "½ Zwiebel", "400 g gehackte Tomaten", "600 ml Gemüsebrühe"], "steps": "Gemüse 5 Sek. / Stufe 5 zerkleinern. Mit übrigen Zutaten 20 Min. / 100 °C / Linkslauf / Stufe 1 garen."}, {"name": "Hähnchen mit Gemüse und Couscous", "type": "Mittagessen", "ingredients": ["250 g Hähnchenbrust", "1 Zucchini", "1 Paprika", "120 g Couscous", "150 ml Brühe"], "steps": "Gemüse zerkleinern und dünsten. Hähnchen separat vollständig durchgaren; Couscous mit heißer Brühe quellen lassen."}, {"name": "Kichererbsen-Tomaten-Pfanne", "type": "Mittagessen", "ingredients": ["1 Dose Kichererbsen", "1 Dose Tomaten", "1 kleine Zucchini", "1 TL Olivenöl", "Kreuzkümmel"], "steps": "Zucchini zerkleinern. Mit Öl 4 Min. / 120 °C / Stufe 1 dünsten. Tomaten und Kichererbsen 12 Min. / 100 °C / Linkslauf / Stufe 1 erwärmen."}, {"name": "Lachs mit Brokkoli", "type": "Abendessen", "ingredients": ["2 Lachsfilets", "300 g Brokkoli", "½ Zitrone", "1 TL Olivenöl"], "steps": "Brokkoli im Varoma bissfest garen. Lachs separat vollständig garen; Kerntemperatur und Gerätevorgaben beachten."}, {"name": "Tomaten-Mozzarella-Salat", "type": "Abendessen", "ingredients": ["2 Tomaten", "125 g Mozzarella", "Basilikum", "1 TL Olivenöl"], "steps": "Tomaten und Mozzarella schneiden. Mit Basilikum und Olivenöl anrichten."}, {"name": "Gemüseomelett", "type": "Abendessen", "ingredients": ["3 Eier", "½ Paprika", "1 Handvoll Spinat", "Pfeffer"], "steps": "Gemüse klein schneiden und in einer Pfanne dünsten. Eier verquirlen und stocken lassen."}, {"name": "Bircher-Müsli", "type": "Frühstück", "ingredients": ["50 g Haferflocken", "100 g Joghurt", "1 kleiner Apfel", "100 ml Milch", "1 EL Rosinen"], "steps": "Apfel 3 Sek. / Stufe 5 zerkleinern. Mit übrigen Zutaten vermischen und quellen lassen."}, {"name": "Bananen-Quark", "type": "Frühstück", "ingredients": ["150 g Magerquark", "1 Banane", "1 EL Haferflocken"], "steps": "Banane 5 Sek. / Stufe 5 zerkleinern. Quark und Haferflocken unterrühren."}, {"name": "Mediterranes Gemüse mit Feta", "type": "Mittagessen", "ingredients": ["1 Aubergine", "1 Zucchini", "1 Paprika", "100 g Feta", "1 TL Olivenöl"], "steps": "Gemüse in Stücke schneiden und 15–20 Min. im Ofen rösten. Feta darüberbröseln."}, {"name": "Puten-Gemüse-Reis", "type": "Mittagessen", "ingredients": ["250 g Putenbrust", "120 g Naturreis", "1 Karotte", "100 g Erbsen"], "steps": "Reis nach Packungsangabe garen. Pute vollständig durchgaren; Gemüse dünsten und zusammen servieren."}, {"name": "Vollkornpasta mit Spinat", "type": "Mittagessen", "ingredients": ["150 g Vollkornnudeln", "100 g Blattspinat", "150 g passierte Tomaten", "1 Knoblauchzehe"], "steps": "Nudeln separat kochen. Knoblauch 3 Sek. / Stufe 8 zerkleinern, Tomaten 8 Min. / 100 °C / Stufe 1 erwärmen, Spinat unterheben."}, {"name": "Ofenkartoffel mit Kräuterquark", "type": "Abendessen", "ingredients": ["2 Kartoffeln", "150 g Quark", "Schnittlauch", "Gurke"], "steps": "Kartoffeln im Ofen garen. Quark mit Kräutern verrühren und mit Gurke servieren."}, {"name": "Bunte Bohnen-Bowl", "type": "Abendessen", "ingredients": ["150 g weiße Bohnen", "½ Gurke", "1 Tomate", "30 g Rucola", "Zitronensaft"], "steps": "Gemüse schneiden, mit Bohnen und Rucola mischen und mit Zitrone abschmecken."}, {"name": "Gemüsecremesuppe", "type": "Abendessen", "ingredients": ["1 Karotte", "1 Kartoffel", "½ Lauchstange", "500 ml Gemüsebrühe"], "steps": "Gemüse 5 Sek. / Stufe 5 zerkleinern. Mit Brühe 20 Min. / 100 °C / Stufe 1 garen; vorsichtig stufenweise pürieren."}, {"name": "Chia-Joghurt mit Birne", "type": "Frühstück", "ingredients": ["200 g Naturjoghurt", "1 Birne", "1 EL Chiasamen"], "steps": "Birne würfeln. Mit Joghurt und Chiasamen mischen und quellen lassen."}, {"name": "Rührei mit Tomaten", "type": "Frühstück", "ingredients": ["2 Eier", "1 Tomate", "1 Scheibe Vollkornbrot"], "steps": "Tomate würfeln. Eier in einer beschichteten Pfanne stocken lassen und mit Brot servieren."}, {"name": "Quinoa-Gemüse-Bowl", "type": "Mittagessen", "ingredients": ["120 g Quinoa", "1 Paprika", "½ Gurke", "1 Karotte", "Zitronensaft"], "steps": "Quinoa gründlich spülen und nach Packungsangabe garen. Gemüse schneiden und mit Zitronensaft mischen."}, {"name": "Minestrone", "type": "Mittagessen", "ingredients": ["1 Karotte", "1 Stange Sellerie", "½ Zucchini", "400 g Tomaten", "600 ml Gemüsebrühe", "50 g kleine Nudeln"], "steps": "Gemüse 5 Sek. / Stufe 5 zerkleinern. Mit Tomaten und Brühe 15 Min. / 100 °C / Linkslauf / Stufe 1 garen; Nudeln nach Packungszeit zugeben."}], "days": [{"name": "Montag", "ids": [0, 3, 6]}, {"name": "Dienstag", "ids": [1, 4, 7]}, {"name": "Mittwoch", "ids": [9, 5, 8]}, {"name": "Donnerstag", "ids": [10, 12, 14]}, {"name": "Freitag", "ids": [2, 13, 15]}, {"name": "Samstag", "ids": [17, 19, 16]}, {"name": "Sonntag", "ids": [18, 20, 11]}]};
-const $ = id => document.getElementById(id);
-function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='shopping')renderShopping();}
+const STORE='tm7gesundfit-v2';
+const defaultProfiles=[
+ {name:'Person 1',sex:'weiblich',age:40,height:165,weight:75,target:68},
+ {name:'Person 2',sex:'männlich',age:40,height:180,weight:90,target:82}
+];
+const mealNames=['Frühstück','Mittagessen','Abendessen'];
+// Zutatenmengen je Rezept sind für eine Basisportion (eine Person) hinterlegt.
+const weeks=[
+[
+['Hafer-Porridge mit Beeren','Frühstück','Haferflocken',60,'g','Beeren',100,'g','Milch oder Pflanzendrink',180,'ml','Chiasamen',8,'g','Zimt',1,'Prise'],
+['Mediterrane Linsen-Bowl','Mittagessen','rote Linsen',70,'g','Gurke',80,'g','Tomaten',100,'g','Feta',35,'g','Zitrone',0.25,'Stück','Olivenöl',5,'ml'],
+['Zitronen-Hähnchen mit Gemüse','Abendessen','Hähnchenbrust',140,'g','Zucchini',120,'g','Paprika',100,'g','Couscous',60,'g','Zitrone',0.25,'Stück','Olivenöl',5,'ml'],
+['Apfel-Zimt-Quark','Frühstück','Magerquark',180,'g','Apfel',120,'g','Haferflocken',20,'g','Zimt',1,'Prise'],
+['Tomaten-Kichererbsen-Suppe','Mittagessen','Kichererbsen',100,'g','Tomaten',150,'g','Karotte',60,'g','Gemüsebrühe',200,'ml','Vollkornbrot',50,'g'],
+['Lachs mit Brokkoli und Kartoffeln','Abendessen','Lachsfilet',140,'g','Brokkoli',150,'g','Kartoffeln',180,'g','Zitrone',0.25,'Stück','Olivenöl',5,'ml'],
+['Joghurt-Bircher-Müsli','Frühstück','Naturjoghurt',170,'g','Haferflocken',35,'g','Apfel',80,'g','Walnüsse',10,'g'],
+['Vollkorn-Wrap mit Hummus','Mittagessen','Vollkornwrap',1,'Stück','Hummus',40,'g','Karotte',50,'g','Gurke',60,'g','Blattsalat',20,'g'],
+['Puten-Gemüse-Reis','Abendessen','Putenbrust',130,'g','Naturreis',60,'g','Zucchini',80,'g','Paprika',80,'g','Tomaten',80,'g'],
+['Rührei mit Spinat','Frühstück','Ei',2,'Stück','Babyspinat',40,'g','Vollkornbrot',50,'g','Tomaten',60,'g'],
+['Bulgur-Salat mit Kräutern','Mittagessen','Bulgur',65,'g','Gurke',80,'g','Tomaten',100,'g','Petersilie',8,'g','Feta',30,'g'],
+['Gemüse-Curry mit Reis','Abendessen','Kichererbsen',90,'g','Kokosmilch light',80,'ml','Blumenkohl',100,'g','Karotte',60,'g','Naturreis',55,'g','Currypulver',2,'g'],
+['Bananen-Hafer-Pancakes','Frühstück','Banane',100,'g','Ei',1,'Stück','Haferflocken',35,'g','Naturjoghurt',50,'g'],
+['Minestrone','Mittagessen','weiße Bohnen',90,'g','Suppengemüse',180,'g','Tomaten',100,'g','kleine Nudeln',35,'g','Gemüsebrühe',250,'ml'],
+['Ofengemüse mit Kräuterquark','Abendessen','Kartoffeln',150,'g','Karotte',80,'g','Zucchini',100,'g','Magerquark',100,'g','Olivenöl',5,'ml'],
+['Chia-Joghurt mit Kiwi','Frühstück','Naturjoghurt',160,'g','Chiasamen',12,'g','Kiwi',90,'g','Haferflocken',20,'g'],
+['Thunfisch-Bohnensalat','Mittagessen','Thunfisch',90,'g','weiße Bohnen',80,'g','Tomaten',100,'g','Rucola',20,'g','Zitrone',0.25,'Stück'],
+['Tomaten-Linsen-Pasta','Abendessen','Vollkornnudeln',70,'g','rote Linsen',35,'g','passierte Tomaten',150,'g','Zwiebel',40,'g','Olivenöl',5,'ml'],
+['Vollkornbrot mit Avocado','Frühstück','Vollkornbrot',70,'g','Avocado',60,'g','Ei',1,'Stück','Tomaten',50,'g'],
+['Süßkartoffel-Kichererbsen-Bowl','Mittagessen','Süßkartoffel',150,'g','Kichererbsen',90,'g','Babyspinat',30,'g','Naturjoghurt',40,'g'],
+['Kabeljau mit Kräuter-Gemüse','Abendessen','Kabeljau',140,'g','grüne Bohnen',120,'g','Kartoffeln',160,'g','Olivenöl',5,'ml','Zitrone',0.25,'Stück']
+],
+[
+['Beeren-Skyr mit Nüssen','Frühstück','Skyr',180,'g','Beeren',100,'g','Haferflocken',25,'g','Mandeln',10,'g'],
+['Griechischer Bauernsalat mit Bohnen','Mittagessen','weiße Bohnen',100,'g','Gurke',80,'g','Tomaten',100,'g','Feta',35,'g','Oliven',15,'g'],
+['Hähnchen-Tomaten-Orzo','Abendessen','Hähnchenbrust',130,'g','Orzo',65,'g','passierte Tomaten',130,'g','Spinat',40,'g','Zwiebel',30,'g'],
+['Overnight Oats mit Birne','Frühstück','Haferflocken',45,'g','Milch oder Pflanzendrink',150,'ml','Birne',100,'g','Leinsamen',8,'g'],
+['Karotten-Ingwer-Suppe','Mittagessen','Karotte',180,'g','Kartoffeln',60,'g','Ingwer',5,'g','Gemüsebrühe',250,'ml','Naturjoghurt',30,'g'],
+['Forelle mit Fenchel','Abendessen','Forellenfilet',140,'g','Fenchel',120,'g','Kartoffeln',160,'g','Zitrone',0.25,'Stück'],
+['Hüttenkäse mit Pfirsich','Frühstück','Hüttenkäse',160,'g','Pfirsich',120,'g','Walnüsse',8,'g'],
+['Falafel-Bowl mit Bulgur','Mittagessen','Falafel',100,'g','Bulgur',55,'g','Gurke',60,'g','Tomaten',80,'g','Naturjoghurt',40,'g'],
+['Ratatouille mit weißen Bohnen','Abendessen','Aubergine',100,'g','Zucchini',100,'g','Paprika',80,'g','Tomaten',120,'g','weiße Bohnen',90,'g'],
+['Ei-Muffins mit Gemüse','Frühstück','Ei',2,'Stück','Paprika',40,'g','Babyspinat',30,'g','Vollkornbrot',40,'g'],
+['Rote-Bete-Apfel-Salat mit Feta','Mittagessen','Rote Bete',120,'g','Apfel',80,'g','Feta',35,'g','Walnüsse',8,'g','Blattsalat',25,'g'],
+['Putenbällchen mit Tomatensauce','Abendessen','Putenhack',140,'g','passierte Tomaten',150,'g','Vollkornnudeln',60,'g','Zwiebel',30,'g'],
+['Mango-Lassi-Bowl','Frühstück','Naturjoghurt',170,'g','Mango',100,'g','Haferflocken',25,'g','Chiasamen',8,'g'],
+['Mediterrane Gemüse-Frittata','Mittagessen','Ei',2,'Stück','Zucchini',80,'g','Tomaten',80,'g','Feta',25,'g'],
+['Linsen-Dal mit Spinat','Abendessen','rote Linsen',70,'g','Babyspinat',50,'g','Kokosmilch light',70,'ml','Naturreis',55,'g'],
+['Roggenbrot mit Frischkäse und Radieschen','Frühstück','Roggenbrot',70,'g','Frischkäse',35,'g','Radieschen',50,'g','Gurke',40,'g'],
+['Quinoa-Salat mit Ofenkürbis','Mittagessen','Quinoa',60,'g','Hokkaidokürbis',120,'g','Rucola',20,'g','Feta',25,'g'],
+['Seelachs mit Erbsenpüree','Abendessen','Seelachs',140,'g','Erbsen',120,'g','Kartoffeln',100,'g','Naturjoghurt',25,'g'],
+['Bircher-Joghurt mit Pflaume','Frühstück','Naturjoghurt',160,'g','Haferflocken',35,'g','Pflaumen',90,'g','Leinsamen',8,'g'],
+['Couscous-Gemüse-Pfanne','Mittagessen','Couscous',65,'g','Kichererbsen',70,'g','Zucchini',80,'g','Paprika',80,'g'],
+['Gefüllte Paprika mit Linsen','Abendessen','Paprika',180,'g','rote Linsen',55,'g','passierte Tomaten',100,'g','Naturreis',35,'g']
+],
+[
+['Protein-Porridge mit Banane','Frühstück','Haferflocken',45,'g','Milch oder Pflanzendrink',170,'ml','Banane',80,'g','Skyr',70,'g'],
+['Zucchini-Feta-Puffer mit Salat','Mittagessen','Zucchini',150,'g','Ei',1,'Stück','Feta',30,'g','Haferflocken',20,'g','Blattsalat',40,'g'],
+['Mediterraner Kabeljau-Eintopf','Abendessen','Kabeljau',130,'g','Kartoffeln',130,'g','Tomaten',100,'g','Fenchel',70,'g','Gemüsebrühe',150,'ml'],
+['Quark mit Beeren und Leinsamen','Frühstück','Magerquark',170,'g','Beeren',90,'g','Leinsamen',10,'g','Honig',5,'g'],
+['Rote-Linsen-Aufstrich-Brot','Mittagessen','rote Linsen',55,'g','Vollkornbrot',70,'g','Karotte',50,'g','Gurke',50,'g'],
+['Hähnchen mit Kräuter-Couscous','Abendessen','Hähnchenbrust',140,'g','Couscous',60,'g','Zucchini',100,'g','Zitrone',0.25,'Stück'],
+['Kiwi-Hafer-Joghurt','Frühstück','Naturjoghurt',170,'g','Kiwi',90,'g','Haferflocken',30,'g','Mandeln',8,'g'],
+['Tomaten-Mozzarella-Bohnensalat','Mittagessen','Tomaten',140,'g','Mozzarella light',60,'g','weiße Bohnen',80,'g','Basilikum',5,'g'],
+['Gemüse-Lasagne leicht','Abendessen','Lasagneblätter',60,'g','Zucchini',70,'g','Aubergine',70,'g','passierte Tomaten',130,'g','Ricotta',40,'g'],
+['Avocado-Ei-Toast','Frühstück','Vollkorntoast',70,'g','Avocado',50,'g','Ei',1,'Stück','Tomaten',40,'g'],
+['Kichererbsen-Taboulé','Mittagessen','Kichererbsen',100,'g','Bulgur',45,'g','Gurke',70,'g','Tomaten',80,'g','Petersilie',8,'g'],
+['Puten-Gemüse-Bällchen mit Reis','Abendessen','Putenhack',130,'g','Naturreis',55,'g','Karotte',60,'g','Zucchini',70,'g'],
+['Apfel-Walnuss-Skyr','Frühstück','Skyr',180,'g','Apfel',100,'g','Walnüsse',10,'g','Zimt',1,'Prise'],
+['Brokkoli-Kartoffel-Suppe','Mittagessen','Brokkoli',140,'g','Kartoffeln',100,'g','Gemüsebrühe',220,'ml','Frischkäse',25,'g'],
+['Ofenlachs mit Zitronen-Spinat','Abendessen','Lachsfilet',130,'g','Babyspinat',80,'g','Kartoffeln',140,'g','Zitrone',0.25,'Stück'],
+['Chia-Pudding mit Beeren','Frühstück','Chiasamen',18,'g','Milch oder Pflanzendrink',160,'ml','Beeren',90,'g','Naturjoghurt',60,'g'],
+['Bunter Linsensalat','Mittagessen','Belugalinsen',65,'g','Paprika',60,'g','Gurke',60,'g','Rucola',20,'g','Feta',25,'g'],
+['Auberginen-Kichererbsen-Tajine','Abendessen','Aubergine',120,'g','Kichererbsen',90,'g','Tomaten',100,'g','Couscous',55,'g'],
+['Bananen-Quark-Creme','Frühstück','Magerquark',160,'g','Banane',90,'g','Kakao',5,'g','Haferflocken',15,'g'],
+['Vollkorn-Pita mit Falafel','Mittagessen','Vollkorn-Pita',1,'Stück','Falafel',90,'g','Gurke',50,'g','Tomaten',50,'g','Naturjoghurt',30,'g'],
+['Gemüse-Risotto mit Erbsen','Abendessen','Risottoreis',65,'g','Erbsen',70,'g','Champignons',70,'g','Gemüsebrühe',200,'ml','Parmesan',15,'g']
+],
+[
+['Warmer Apfel-Hafer-Brei','Frühstück','Haferflocken',50,'g','Apfel',100,'g','Milch oder Pflanzendrink',170,'ml','Zimt',1,'Prise','Haselnüsse',8,'g'],
+['Mediterrane Quinoa-Bowl','Mittagessen','Quinoa',60,'g','Kichererbsen',80,'g','Gurke',60,'g','Tomaten',80,'g','Feta',25,'g'],
+['Hähnchen-Gemüse-Pfanne mit Hirse','Abendessen','Hähnchenbrust',130,'g','Hirse',55,'g','Brokkoli',80,'g','Karotte',60,'g'],
+['Skyr mit Birne und Kürbiskernen','Frühstück','Skyr',180,'g','Birne',100,'g','Kürbiskerne',10,'g','Haferflocken',20,'g'],
+['Cremige Erbsensuppe','Mittagessen','Erbsen',150,'g','Kartoffeln',70,'g','Gemüsebrühe',220,'ml','Naturjoghurt',25,'g'],
+['Tomaten-Oliven-Hähnchen mit Vollkornreis','Abendessen','Hähnchenbrust',140,'g','Naturreis',55,'g','Tomaten',100,'g','Oliven',15,'g','Zucchini',70,'g'],
+['Müsli mit Orange und Mandeln','Frühstück','Haferflocken',40,'g','Naturjoghurt',150,'g','Orange',100,'g','Mandeln',8,'g'],
+['Rote-Bete-Hummus-Wrap','Mittagessen','Vollkornwrap',1,'Stück','Hummus',35,'g','Rote Bete',60,'g','Rucola',20,'g','Gurke',40,'g'],
+['Linsen-Bolognese mit Pasta','Abendessen','rote Linsen',55,'g','Vollkornnudeln',65,'g','passierte Tomaten',150,'g','Karotte',40,'g','Zwiebel',30,'g'],
+['Kräuter-Rührei mit Tomaten','Frühstück','Ei',2,'Stück','Tomaten',80,'g','Vollkornbrot',50,'g','Petersilie',5,'g'],
+['Bunter Couscous-Salat','Mittagessen','Couscous',60,'g','Paprika',70,'g','Gurke',70,'g','Kichererbsen',70,'g','Zitrone',0.25,'Stück'],
+['Ofengemüse mit Halloumi','Abendessen','Halloumi light',90,'g','Zucchini',100,'g','Paprika',80,'g','Aubergine',80,'g'],
+['Joghurt mit Pfirsich und Hafer','Frühstück','Naturjoghurt',170,'g','Pfirsich',100,'g','Haferflocken',25,'g','Leinsamen',8,'g'],
+['Kartoffel-Bohnen-Salat','Mittagessen','Kartoffeln',160,'g','grüne Bohnen',100,'g','weiße Bohnen',60,'g','Senf',5,'g','Naturjoghurt',25,'g'],
+['Kabeljau auf mediterranem Gemüse','Abendessen','Kabeljau',140,'g','Zucchini',80,'g','Tomaten',100,'g','Paprika',60,'g','Kartoffeln',120,'g'],
+['Beeren-Bananen-Smoothie-Bowl','Frühstück','Beeren',100,'g','Banane',70,'g','Skyr',150,'g','Haferflocken',20,'g'],
+['Griechischer Linsensalat','Mittagessen','Belugalinsen',65,'g','Tomaten',80,'g','Gurke',60,'g','Feta',30,'g','Oliven',10,'g'],
+['Putenstreifen mit Ratatouille','Abendessen','Putenbrust',130,'g','Aubergine',80,'g','Zucchini',80,'g','Tomaten',100,'g','Naturreis',50,'g'],
+['Vollkornknäcke mit Hüttenkäse','Frühstück','Knäckebrot',3,'Stück','Hüttenkäse',120,'g','Radieschen',50,'g','Gurke',40,'g'],
+['Süßkartoffel-Linsen-Salat','Mittagessen','Süßkartoffel',130,'g','rote Linsen',55,'g','Babyspinat',30,'g','Naturjoghurt',30,'g'],
+['Gemüse-Omelett mit Salat','Abendessen','Ei',2,'Stück','Champignons',60,'g','Babyspinat',40,'g','Tomaten',60,'g','Blattsalat',30,'g']
+]
+];
+const instructions=[
+ 'Zutaten vorbereiten. Gemüse bei Bedarf im Mixtopf zerkleinern (5 Sek./Stufe 5). Je nach Rezept im Mixtopf oder Varoma garen; zwischendurch Gargrad prüfen.',
+ 'Flüssigkeit und Gewürze zugeben und im Mixtopf garen (ca. 10–20 Min./100 °C/Linkslauf/Sanftrührstufe, abhängig von Zutaten und gewünschter Konsistenz).',
+ 'Bei empfindlichen Zutaten Varoma oder Gareinsatz verwenden. Vor dem Servieren abschmecken und Kerntemperaturen bzw. sichere Durchgarung beachten.'
+];
+let saved={}; try{saved=JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){}
+let profiles=saved.profiles||defaultProfiles;
+let weekIndex=Number.isInteger(saved.weekIndex)?saved.weekIndex:0;
+let checked=saved.checked||{};
+function save(){localStorage.setItem(STORE,JSON.stringify({profiles,weekIndex,checked}))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function portionFactor(p){
+ const sex=p.sex==='männlich'?1.08:0.94;
+ const weight=Math.max(0.82,Math.min(1.18,(Number(p.weight)||70)/70));
+ return Math.max(.78,Math.min(1.22,sex*weight));
+}
+function totalFactor(){return profiles.reduce((s,p)=>s+portionFactor(p),0)}
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='shopping')renderShopping()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-function renderWeek(){ $('weekContent').innerHTML=DATA.days.map(d=>`<div class="day"><h3>${d.name}</h3>${d.ids.map(i=>{let r=DATA.recipes[i];return `<div class="meal"><strong>${r.type}: ${r.name}</strong><span class="tag">${r.ingredients.join(' · ')}</span></div>`}).join('')}</div>`).join('');}
-function renderRecipes(){ $('recipeContent').innerHTML=DATA.recipes.map(r=>`<article class="recipe"><h3>${r.name}</h3><div class="tag">${r.type}</div><b>Zutaten</b><ul>${r.ingredients.map(x=>`<li>${x}</li>`).join('')}</ul><b>Zubereitung / TM7-orientierter Vorschlag</b><p>${r.steps}</p></article>`).join('');}
-function renderShopping(){let all=DATA.days.flatMap(d=>d.ids).map(i=>DATA.recipes[i]);let lines=[...new Set(all.flatMap(r=>r.ingredients))];let saved=JSON.parse(localStorage.getItem('tm7checks')||'{}');$('shoppingContent').innerHTML=lines.map((x,i)=>`<label class="check"><input type="checkbox" ${saved[i]?'checked':''} onchange="toggleCheck(${i},this.checked)"><span>${x}</span></label>`).join('');}
-function toggleCheck(i,v){let s=JSON.parse(localStorage.getItem('tm7checks')||'{}');s[i]=v;localStorage.setItem('tm7checks',JSON.stringify(s));}
-function clearChecks(){localStorage.removeItem('tm7checks');renderShopping();}
-function saveProfile(){let p={};['sex','age','height','weight','target','rate'].forEach(k=>p[k]=$(k).value);localStorage.setItem('tm7profile',JSON.stringify(p));$('profileStatus').textContent='Profil lokal gespeichert.';}
-function loadProfile(){let p=JSON.parse(localStorage.getItem('tm7profile')||'{}');Object.keys(p).forEach(k=>{if($(k))$(k).value=p[k]});}
-function addMeasurement(){let m={date:new Date().toLocaleDateString('de-DE'),waist:$('waist').value,hip:$('hip').value,chest:$('chest').value};let a=JSON.parse(localStorage.getItem('tm7measurements')||'[]');a.unshift(m);localStorage.setItem('tm7measurements',JSON.stringify(a));renderMeasurements();['waist','hip','chest'].forEach(k=>$(k).value='');}
-function renderMeasurements(){let a=JSON.parse(localStorage.getItem('tm7measurements')||'[]');$('measurementHistory').innerHTML=a.length?'<h3>Verlauf</h3>'+a.map(m=>`<div class="day"><b>${m.date}</b><div>Taille: ${m.waist||'–'} cm · Hüfte: ${m.hip||'–'} cm · Brust: ${m.chest||'–'} cm</div></div>`).join(''):'<p class="muted">Noch keine Messungen gespeichert.</p>';}
-renderWeek();renderRecipes();loadProfile();renderMeasurements();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+function recipeFrom(row){let ingredients=[];for(let i=2;i<row.length;i+=3)ingredients.push({name:row[i],qty:Number(row[i+1]),unit:row[i+2]});return {name:row[0],meal:row[1],ingredients}}
+function renderPlan(){
+ const w=weeks[((weekIndex%weeks.length)+weeks.length)%weeks.length];
+ document.getElementById('weekTitle').textContent=`Woche ${weekIndex+1}`;
+ document.getElementById('weekSubtitle').textContent=`Speiseplan für ${profiles.map(p=>p.name||'Person').join(' und ')}`;
+ document.getElementById('mealPlan').innerHTML=Array.from({length:7},(_,d)=>{
+  let day=w.slice(d*3,d*3+3).map(recipeFrom);
+  return `<div class="card"><h2>Tag ${d+1}</h2>${day.map(r=>`<div class="meal"><span class="tag">${r.meal}</span><h3>${esc(r.name)}</h3><div class="muted">Zutaten für beide Personen zusammen (Portionsfaktor ${totalFactor().toFixed(2)}): ${r.ingredients.map(x=>`${fmt(x.qty*totalFactor())} ${x.unit} ${esc(x.name)}`).join(' · ')}</div><details><summary>TM7-Zubereitung anzeigen</summary><ol><li>Zutaten abwiegen und vorbereiten. Gemüse bei Bedarf im Mixtopf 5 Sek./Stufe 5 zerkleinern.</li><li>${esc(instructions[1])}</li><li>${esc(instructions[2])}</li></ol><p class="muted">Redaktioneller TM7-Zubereitungsvorschlag, keine offizielle Vorwerk Guided-Cooking-Anleitung. Zeiten und Temperaturen an Menge und Gerät anpassen; insbesondere Fleisch und Fisch sicher durchgaren.</p></details></div>`).join('')}</div>`;
+ }).join('');
+}
+function fmt(n){return Number(n.toFixed(1)).toString().replace('.',',')}
+function renderProfiles(){
+ document.getElementById('profileForms').innerHTML=profiles.map((p,i)=>`<div class="card"><div class="person-title"><h2>${esc(p.name||`Person ${i+1}`)}</h2><span class="tag">Person ${i+1}</span></div>
+ <label>Name</label><input data-i="${i}" data-k="name" value="${esc(p.name||'')}" />
+ <label>Geschlecht</label><select data-i="${i}" data-k="sex"><option value="weiblich" ${p.sex==='weiblich'?'selected':''}>Weiblich</option><option value="männlich" ${p.sex==='männlich'?'selected':''}>Männlich</option><option value="divers" ${p.sex==='divers'?'selected':''}>Keine Angabe / divers</option></select>
+ <label>Alter (Jahre)</label><input type="number" min="14" max="110" data-i="${i}" data-k="age" value="${p.age||''}">
+ <label>Größe (cm)</label><input type="number" min="120" max="230" data-i="${i}" data-k="height" value="${p.height||''}">
+ <label>Aktuelles Gewicht (kg)</label><input type="number" min="30" max="300" step=".1" data-i="${i}" data-k="weight" value="${p.weight||''}">
+ <label>Zielgewicht (kg)</label><input type="number" min="30" max="300" step=".1" data-i="${i}" data-k="target" value="${p.target||''}">
+ <p class="muted">Portionsrichtwert: ${portionFactor(p).toFixed(2)} Basisportionen</p></div>`).join('');
+ document.querySelectorAll('#profileForms input,#profileForms select').forEach(el=>el.addEventListener('change',()=>{
+  let i=Number(el.dataset.i),k=el.dataset.k;profiles[i][k]=['age','height','weight','target'].includes(k)?Number(el.value):el.value;save();renderProfiles();renderPlan();renderShopping();
+ }));
+}
+function renderShopping(){
+ const w=weeks[((weekIndex%weeks.length)+weeks.length)%weeks.length], total=totalFactor(), sums=new Map();
+ w.map(recipeFrom).forEach(r=>r.ingredients.forEach(x=>{let key=x.name+'|'+x.unit;sums.set(key,(sums.get(key)||0)+x.qty*total)}));
+ document.getElementById('shoppingWeek').textContent=`Woche ${weekIndex+1} · für zwei Personen`;
+ document.getElementById('shoppingItems').innerHTML='<ul>'+Array.from(sums.entries()).sort((a,b)=>a[0].localeCompare(b[0],'de')).map(([key,q])=>{
+  let [name,unit]=key, id='i'+btoa(unescape(encodeURIComponent(key))).replace(/[^a-z0-9]/gi,'').slice(0,20), done=!!checked[key];
+  return `<li><label style="font-weight:400"><input type="checkbox" data-key="${esc(key)}" ${done?'checked':''} style="width:auto;margin-right:8px">${esc(name)} – ${fmt(q)} ${esc(unit)}</label></li>`;
+ }).join('')+'</ul>';
+ document.querySelectorAll('#shoppingItems input').forEach(el=>el.addEventListener('change',()=>{checked[el.dataset.key]=el.checked;save()}));
+}
+document.getElementById('prevWeek').onclick=()=>{weekIndex=Math.max(0,weekIndex-1);save();renderPlan();renderShopping()};
+document.getElementById('nextWeek').onclick=()=>{weekIndex++;save();renderPlan();renderShopping()};
+document.getElementById('printList').onclick=()=>window.print();
+document.getElementById('clearChecks').onclick=()=>{checked={};save();renderShopping()};
+renderProfiles();renderPlan();renderShopping();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));

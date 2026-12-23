@@ -1,10 +1,10 @@
 {
   "name": "TM7 Gesund & Fit",
-  "short_name": "TM7 Gesund & Fit",
+  "short_name": "TM7 Gesund",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f7f3",
-  "theme_color": "#315c4b",
+  "theme_color": "#315b45",
   "icons": [
     {
       "src": "icon-192.png",
